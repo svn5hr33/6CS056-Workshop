@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Course extends Model
 {
@@ -19,7 +20,17 @@ class Course extends Model
     {
         return [
             'is_active' => 'boolean',
-            'fee'       => 'decimal:2',
+            'fee' => 'decimal:2',
         ];
+    }
+
+    /**
+     * Get the user who owns the course.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }
