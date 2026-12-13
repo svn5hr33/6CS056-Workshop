@@ -3,15 +3,57 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
+    /**
+     * Return the student page only; students are loaded separately via data().
+     */
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    /**
+     * Return a searched, paginated list of students as JSON.
+     */
+    public function data(Request $request): JsonResponse
+    {
+        $perPage = 10;
+
+        $search = trim((string) $request->query('search', ''));
+
+        $page = max(1, (int) $request->query('page', 1));
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%");
+            });
+        }
+
+        $total = $query->count();
+
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        $page = min($page, $lastPage);
+
+        $students = $query->orderBy('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get(['id', 'name', 'email', 'phone']);
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+            'total' => $total,
         ]);
     }
 
@@ -60,13 +102,13 @@ class StudentController extends Controller
     private function rules(?Student $student = null): array
     {
         return [
-            'name'          => 'required|string|max:255',
-            'email'         => [
+            'name' => 'required|string|max:255',
+            'email' => [
                 'required', 'email', 'max:255',
                 Rule::unique('students')->ignore($student?->id),
             ],
-            'phone'         => 'required|string|max:20',
-            'address'       => 'nullable|string|max:500',
+            'phone' => 'required|string|max:20',
+            'address' => 'nullable|string|max:500',
             'date_of_birth' => 'nullable|date',
         ];
     }

@@ -28,12 +28,28 @@ Route::middleware('guest')->group(function () {
 });
 
 // Authenticated routes
+
+// Authenticated routes
 Route::middleware('auth')->group(function () {
 
+    Route::get(
+        'courses/search',
+        [CourseController::class, 'search']
+    )->name('courses.search');
+
+    // Student data route - MUST be before Student resource
+    Route::get(
+        '/students/data',
+        [StudentController::class, 'data']
+    )->name('students.data');
+
+    // Student resource routes
     Route::resource('students', StudentController::class);
 
+    // Course resource routes
     Route::resource('courses', CourseController::class);
 
+    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 

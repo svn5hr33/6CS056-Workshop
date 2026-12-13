@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -78,5 +79,26 @@ class CourseController extends Controller
             'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * Search courses by name and return them as JSON.
+     * Admins search all courses; other users only search their own.
+     */
+    public function search(Request $request): JsonResponse
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $user = $request->user();
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        return response()->json($query->latest()->get());
     }
 }
