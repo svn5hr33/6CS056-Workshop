@@ -3,7 +3,7 @@
 <div>
     <label for="{{ $name }}" class="mb-1 block text-sm font-medium text-gray-700">{{ $label }}</label>
     <select id="{{ $name }}" name="{{ $name }}"
-            {{ $attributes->merge(['class' => 'block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30']) }}>
+            {{ $attributes->merge(['class' => 'block w-full rounded-md border border-pink-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500/30']) }}>
         @foreach($options as $option)
             <option value="{{ $option }}" @selected(old($name, $value) === $option)>
                 {{ $option }}

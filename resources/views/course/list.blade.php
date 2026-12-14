@@ -1,28 +1,28 @@
 <x-layouts.app title="Courses">
     <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">Courses</h1>
+            <h1 class="text-2xl font-bold text-pink-900 md:text-3xl">Courses</h1>
             <p class="mt-1 text-sm text-gray-500">Manage the courses offered by the institute.</p>
         </div>
         <a href="{{ route('courses.create') }}"
-           class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Create Course</a>
+           class="inline-flex items-center justify-center rounded-md bg-pink-600 px-4 py-2 text-sm font-medium text-white hover:bg-pink-700">Create Course</a>
     </div>
 
-    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
-        <div class="border-b border-gray-200 p-4">
+    <div class="rounded-lg border border-pink-200 bg-white shadow-sm">
+        <div class="border-b border-pink-200 p-4">
             <label for="course-search" class="mb-1 block text-sm font-medium text-gray-700">Search Courses</label>
 
             <input
                 type="search"
                 id="course-search"
                 placeholder="Search by course name..."
-                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 md:max-w-sm"
+                class="block w-full rounded-md border border-pink-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500/30 md:max-w-sm"
             >
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full min-w-[700px] text-left text-sm">
-                <thead class="bg-gray-100 text-xs uppercase tracking-wide text-gray-600">
+                <thead class="bg-pink-100 text-xs uppercase tracking-wide text-pink-900/70">
                     <tr>
                         <th class="px-4 py-3 font-semibold">ID</th>
                         <th class="px-4 py-3 font-semibold">Name</th>
@@ -33,9 +33,9 @@
                         <th class="px-4 py-3 font-semibold">Actions</th>
                     </tr>
                 </thead>
-                <tbody id="course-results" class="divide-y divide-gray-200">
+                <tbody id="course-results" class="divide-y divide-pink-100">
                     @forelse($courses as $course)
-                        <tr class="hover:bg-gray-50">
+                        <tr class="hover:bg-pink-50">
                             <td class="px-4 py-3 text-gray-500">{{ $course->id }}</td>
                             <td class="px-4 py-3 font-medium text-gray-900">{{ $course->name }}</td>
                             <td class="whitespace-nowrap px-4 py-3">{{ $course->duration }} weeks</td>
@@ -44,8 +44,8 @@
                             <td class="px-4 py-3">{{ $course->is_active ? 'Yes' : 'No' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 <div class="flex items-center gap-2">
-                                    <a href="{{ route('courses.show', $course) }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50">View</a>
-                                    <a href="{{ route('courses.edit', $course) }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">Edit</a>
+                                    <a href="{{ route('courses.show', $course) }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-pink-600 hover:bg-pink-50">View</a>
+                                    <a href="{{ route('courses.edit', $course) }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-pink-100">Edit</a>
                                     <x-delete-form :action="route('courses.destroy', $course)" />
                                 </div>
                             </td>
@@ -161,7 +161,7 @@
             ?.getAttribute('content');
 
         return `
-            <tr class="hover:bg-gray-50">
+            <tr class="hover:bg-pink-50">
                 <td class="px-4 py-3 text-gray-500">${course.id}</td>
                 <td class="px-4 py-3 font-medium text-gray-900">${course.name}</td>
                 <td class="whitespace-nowrap px-4 py-3">${course.duration} weeks</td>
@@ -171,9 +171,9 @@
 
                 <td class="whitespace-nowrap px-4 py-3">
                   <div class="flex items-center gap-2">
-                    <a href="/courses/${course.id}" class="rounded-md px-3 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50">View</a>
+                    <a href="/courses/${course.id}" class="rounded-md px-3 py-1.5 text-sm font-medium text-pink-600 hover:bg-pink-50">View</a>
 
-                    <a href="/courses/${course.id}/edit" class="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">Edit</a>
+                    <a href="/courses/${course.id}/edit" class="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-pink-100">Edit</a>
 
                     <form
                         action="/courses/${course.id}"

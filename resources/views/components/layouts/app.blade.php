@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
-<body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 antialiased">
+<body class="flex min-h-screen flex-col bg-pink-50 text-gray-900 antialiased">
     <x-navbar />
 
     <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 md:py-8 lg:px-8">
