@@ -1,62 +1,71 @@
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
-
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-  
-    <div class="form-group">
-
-        <label for="student-search">Search Students</label>
-
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search students..."
-        >
-
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">View, search and manage registered students.</p>
+        </div>
+        <a href="{{ route('students.create') }}"
+           class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Create Student</a>
     </div>
 
-    {{-- Student table --}}
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
 
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search students..."
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 md:max-w-sm"
+            >
+        </div>
 
-    {{-- Step 21: Pagination --}}
-    <div id="student-pagination">
+        {{-- Student table --}}
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-left text-sm">
+                <thead class="bg-gray-100 text-xs uppercase tracking-wide text-gray-600">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold">ID</th>
+                        <th class="px-4 py-3 font-semibold">Name</th>
+                        <th class="px-4 py-3 font-semibold">Email</th>
+                        <th class="px-4 py-3 font-semibold">Phone</th>
+                        <th class="px-4 py-3 font-semibold">Actions</th>
+                    </tr>
+                </thead>
 
-        <button
-            type="button"
-            id="student-previous"
-            disabled
-        >
-            Previous
-        </button>
+                <tbody id="student-table-body" class="divide-y divide-gray-200">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
 
-        <span id="student-page">
-            Page 1
-        </span>
+        {{-- Step 21: Pagination --}}
+        <div id="student-pagination" class="flex items-center justify-between gap-3 border-t border-gray-200 p-4">
 
-        <button
-            type="button"
-            id="student-next"
-            disabled
-        >
-            Next
-        </button>
+            <button
+                type="button"
+                id="student-previous"
+                class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled
+            >
+                Previous
+            </button>
 
+            <span id="student-page" class="text-sm text-gray-600">
+                Page 1
+            </span>
+
+            <button
+                type="button"
+                id="student-next"
+                class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled
+            >
+                Next
+            </button>
+
+        </div>
     </div>
 
 
@@ -140,7 +149,7 @@
 
                 document.querySelector('#student-table-body').innerHTML = `
                     <tr>
-                        <td colspan="5">
+                        <td colspan="5" class="px-4 py-6 text-center text-red-600">
                             Something went wrong. Please try again.
                         </td>
                     </tr>
@@ -162,7 +171,7 @@
 
                 studentTableRows = `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td>
                     </tr>
                 `;
 
@@ -173,23 +182,23 @@
             data.students.forEach(student => {
 
                 studentTableRows += `
-                    <tr>
+                    <tr class="hover:bg-gray-50">
 
-                        <td>${student.id}</td>
+                        <td class="px-4 py-3 text-gray-500">${student.id}</td>
 
-                        <td>${student.name}</td>
+                        <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">${student.name}</td>
 
-                        <td>${student.email}</td>
+                        <td class="px-4 py-3">${student.email}</td>
 
-                        <td>${student.phone ?? ''}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${student.phone ?? ''}</td>
 
-                        <td>
+                        <td class="whitespace-nowrap px-4 py-3">
 
-                            <a href="/students/${student.id}">
+                            <a href="/students/${student.id}" class="rounded-md px-3 py-1.5 text-sm font-medium text-blue-600 hover:bg-blue-50">
                                 View
                             </a>
 
-                            <a href="/students/${student.id}/edit">
+                            <a href="/students/${student.id}/edit" class="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">
                                 Edit
                             </a>
 
