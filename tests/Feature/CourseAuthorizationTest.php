@@ -67,6 +67,14 @@ class CourseAuthorizationTest extends TestCase
         $this->get(route('students.index'))->assertRedirect(route('login'));
     }
 
+    public function test_logged_in_users_visiting_guest_pages_are_sent_to_courses(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('login'))->assertRedirect('/courses');
+        $this->actingAs($user)->get(route('register'))->assertRedirect('/courses');
+    }
+
     public function test_logout_blocks_protected_pages(): void
     {
         $this->actingAs(User::factory()->create())->post(route('logout'))->assertRedirect('/login');
